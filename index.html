@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</title>
+  <meta name="description" content="Given multi-view images and a prompt, FreeGround unifies grounding by predicting a 3D density over the scene, being the first to ground free volumes and surfaces in addition to 3D objects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeground.github.io/">
+  <meta property="og:title" content="FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models">
+  <meta property="og:description" content="Given multi-view images and a prompt, FreeGround unifies grounding by predicting a 3D density over the scene, being the first to ground free volumes and surfaces in addition to 3D objects.">
+  <meta property="og:image" content="https://freeground.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://freeground.github.io/">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DD5TP28SM3"></script>
+  <script id="ga">window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-DD5TP28SM3');</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap wide">
+    <h1 class="title">FreeGround</h1>
+    <p class="subtitle">Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</p>
+    <p class="authors">
+      <a href="https://oasisartisan.github.io">Omar Alama</a><sup>1,2</sup>
+      <span>Rajesh Padgilwar<sup>2</sup></span>
+      <a href="https://kileb016.github.io/">Anthony Tan</a><sup>1</sup>
+      <span>Omid Alizadeh<sup>2</sup></span>
+      <a href="https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/">Sebastian Scherer</a><sup>1</sup>
+      <a href="https://lucacarlone.mit.edu">Luca Carlone</a><sup>2,3</sup>
+    </p>
+    <p class="affiliations">
+      <span class="logo"><sup>1</sup><img class="cmu" src="assets/img/logos/cmu.svg" alt="Carnegie Mellon University"></span>
+      <span class="logo"><sup>2</sup><img class="amazon" src="assets/img/logos/amazon.svg" alt="Amazon"></span>
+      <span class="logo"><sup>3</sup><img class="mit" src="assets/img/logos/mit.svg" alt="Massachusetts Institute of Technology"></span>
+    </p>
+    <nav class="buttons" aria-label="Links">
+      <a class="button" href="https://arxiv.org/abs/2612.14271">arXiv</a>
+      <a class="button" href="https://github.com/FreeGround/FreeGround">Code <small>soon</small></a>
+      <span class="button soon">Data <small>soon</small></span>
+      <span class="button soon">Model <small>soon</small></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="demo">
+    <div class="wrap wide">
+      <div class="demo-grid">
+        <figure class="demo"><video autoplay muted loop playsinline poster="assets/video/demo_indoor_phone.jpg" aria-label="Indoor phone video: FreeGround answers"><source media="(max-width: 700px)" src="assets/video/demo_indoor_phone_sm.mp4"><source src="assets/video/demo_indoor_phone.mp4"></video><figcaption>Indoor &middot; phone video</figcaption><button class="sound" aria-label="Sound on" aria-pressed="false"></button></figure>
+        <figure class="demo"><video autoplay muted loop playsinline poster="assets/video/demo_indoor.jpg" aria-label="Indoor scene: FreeGround answers"><source media="(max-width: 700px)" src="assets/video/demo_indoor_sm.mp4"><source src="assets/video/demo_indoor.mp4"></video><figcaption>Indoor</figcaption><button class="sound" aria-label="Sound on" aria-pressed="false"></button></figure>
+        <figure class="demo"><video autoplay muted loop playsinline poster="assets/video/demo_outdoor_phone.jpg" aria-label="Outdoor phone video: FreeGround answers"><source media="(max-width: 700px)" src="assets/video/demo_outdoor_phone_sm.mp4"><source src="assets/video/demo_outdoor_phone.mp4"></video><figcaption>Outdoor &middot; phone video, zero-shot</figcaption><button class="sound" aria-label="Sound on" aria-pressed="false"></button></figure>
+        <figure class="demo"><video autoplay muted loop playsinline poster="assets/video/demo_outdoor.jpg" aria-label="Outdoor scene: FreeGround answers"><source media="(max-width: 700px)" src="assets/video/demo_outdoor_sm.mp4"><source src="assets/video/demo_outdoor.mp4"></video><figcaption>Outdoor &middot; zero-shot</figcaption><button class="sound" aria-label="Sound on" aria-pressed="false"></button></figure>
+      </div>
+      <p class="lede">Given multi-view images and a prompt, FreeGround unifies grounding by predicting a <strong>3D density</strong> over the scene, being the first to ground
+        free volumes and surfaces in addition to 3D objects.</p>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Highlights">
+    <div class="wrap wide stats-grid">
+      <div class="stat"><b>First model to ground 3D free space</b><span>65.9% on FreeGroundQA-test, 22 points above GPT-6 Astra with tools.</span></div>
+      <div class="stat"><b>SOTA in 3D object referring</b><span>63.5&nbsp;/&nbsp;40.4 on ScanRefer and 56.0&nbsp;/&nbsp;33.4 on Nr3D (Acc@0.25&nbsp;/&nbsp;0.5) from RGB images alone, 10+ points above every prior RGB-only method.</span></div>
+      <div class="stat"><b>Strong 2D free&#8209;space pointing</b><span>74.8 on RoboSpatial-Home and 68.0 across three benchmarks, trained at 10&ndash;32&times; lower resolution.</span></div>
+      <div class="stat"><b>FreeGroundQA</b><span>3.2M question&ndash;density pairs over 1,312 scenes, plus a curated 1,000-question 3D free-space benchmark.</span></div>
+    </div>
+  </section>
+
+  <section id="why" class="tinted">
+    <div class="wrap wide">
+      <h2>Why ground free space?</h2>
+      <p class="intro">Searching, inspecting, cleaning, placing in, and moving to a spatially referenced area requires defining free space regions ! Simple object or occupied space grounding won't cut it.</p>
+      <div class="carousel" aria-roledescription="carousel" aria-label="Free-space grounding examples">
+        <div class="track">
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/sofa_success.jpg" data-src="assets/video/sofa_success.mp4"></video>
+            <figcaption><span class="task">Search</span><q>find my phone behind the sofa</q></figcaption></figure>
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/drone_success.jpg" data-src="assets/video/drone_success.mp4"></video>
+            <figcaption><span class="task">Coverage</span><q>check what&rsquo;s behind the building and report back</q></figcaption></figure>
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/vacuum_success.jpg" data-src="assets/video/vacuum_success.mp4"></video>
+            <figcaption><span class="task">Clean</span><q>clean the crumbs under the dining table</q></figcaption></figure>
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/wipe_success.jpg" data-src="assets/video/wipe_success.mp4"></video>
+            <figcaption><span class="task">Clean</span><q>wipe the counter between the plant and the cutting board</q></figcaption></figure>
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/tanker_success.jpg" data-src="assets/video/tanker_success.mp4"></video>
+            <figcaption><span class="task">Inspect</span><q>inspect under the gas tanker</q></figcaption></figure>
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/place_success.jpg" data-src="assets/video/place_success.mp4"></video>
+            <figcaption><span class="task">Place</span><q>put the mug on the shelf, to the left of the picture frame</q></figcaption></figure>
+          <figure class="slide"><video muted playsinline preload="none" poster="assets/video/goto_success.jpg" data-src="assets/video/goto_success.mp4"></video>
+            <figcaption><span class="task">Navigate</span><q>wait to the right of the tree in the corner</q></figcaption></figure>
+        </div>
+        <button class="nav prev" aria-label="Previous example">&#8249;</button>
+        <button class="nav next" aria-label="Next example">&#8250;</button>
+      </div>
+      <div class="dots" role="group" aria-label="Choose an example"></div>
+      <p class="note">Animations for illustrative purposes only (not a simulation on model outputs).</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap wide">
+      <h2>How it works</h2>
+      <img class="figure" src="assets/img/architecture.webp" alt="FreeGround architecture" loading="lazy">
+      <ol class="steps">
+        <li><b>Encode.</b> Every view passes through Qwen3-VL's vision encoder and a frozen geometric foundation model;
+          learned gates fuse the geometric features into the visual tokens.</li>
+        <li><b>Reason.</b> The LLM reads all views and the question, optionally marked with an observer's view, answers in
+          text, and emits a grounding token <code>&lt;g&gt;</code>.</li>
+        <li><b>Ground.</b> A decoder turns <code>&lt;g&gt;</code> into a 3D Gaussian mixture anchored on the estimated
+          geometry, able to describe a volume, a surface, an object, or several candidates at once.</li>
+      </ol>
+      <div class="data">
+        <div>
+          <h3>Data at scale</h3>
+          <p>FreeGroundKit, our spatial toolbox, annotates ScanNet and GraspNet scenes with question&ndash;density pairs.
+            Its relation regions draw on cognitive science: projective relations score space by its angle and distance
+            from the anchor, <em>between</em> favors the midpoint of two anchors, and <em>near</em> decays with distance.
+            Run on 1,182 indoor and 130 tabletop scenes, it produced FreeGroundQA, 3.2M questions, plus a curated
+            1,000-question test set on held-out scenes.</p>
+        </div>
+        <img class="figure" src="assets/img/relation_regions.webp" alt="Relation regions used to generate free-space targets" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="tinted">
+    <div class="wrap wide">
+      <h2>Against Baselines</h2>
+      <video class="feature" data-src="assets/video/compare.mp4" poster="assets/video/compare.jpg" muted loop playsinline controls preload="none" aria-label="FreeGround compared with baselines"></video>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap wide">
+      <h2>Results</h2>
+<!-- tables:start -->
+      <div class="tables">
+        <figure class="table wide-table">
+          <figcaption><b>3D free-space grounding</b> on FreeGroundQA-test: accuracy (%) at JSD &le; 0.6 and &le; 0.33. Best per
+            column in bold. Click a group to fold it.</figcaption>
+          <table class="compact">
+            <thead>
+              <tr><th></th><th colspan="6">Frame of reference</th><th colspan="4">Subspace</th><th colspan="4">Anchor</th><th colspan="2"></th></tr>
+              <tr class="sub-head"><th></th><th colspan="2">Object</th><th colspan="2">Observer</th><th colspan="2">Agnostic</th><th colspan="2">Volume</th><th colspan="2">Surface</th><th colspan="2">Unique</th><th colspan="2">Multiple</th><th colspan="2">All</th></tr>
+              <tr class="sub-head"><th>Method</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th><th>@0.6</th><th>@0.33</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group" data-group="fs0"><td colspan="17"><button class="group-toggle" aria-expanded="true">Frontier generalist agents<span class="count">4 methods</span></button></td></tr>
+              <tr data-in="fs0"><td>Claude Opus 5.5</td><td>24.6</td><td>8.2</td><td>29.4</td><td>7.8</td><td>33.3</td><td>8.9</td><td>41.1</td><td>13.8</td><td>13.8</td><td>1.5</td><td>32.1</td><td>8.5</td><td>26.4</td><td>7.9</td><td>28.5</td><td>8.1</td></tr>
+              <tr class="indent" data-in="fs0"><td>+ tools + FreeGroundKit*</td><td>30.4</td><td>10.0</td><td>41.4</td><td>15.1</td><td>51.2</td><td>15.5</td><td>54.2</td><td>20.7</td><td>22.2</td><td>5.2</td><td>44.8</td><td>15.1</td><td>36.3</td><td>12.6</td><td>39.4</td><td>13.5</td></tr>
+              <tr data-in="fs0"><td>GPT-6 Astra</td><td>25.2</td><td>8.2</td><td>29.2</td><td>6.0</td><td>27.4</td><td>7.1</td><td>42.6</td><td>12.7</td><td>10.2</td><td>0.2</td><td>32.1</td><td>7.7</td><td>25.0</td><td>6.5</td><td>27.6</td><td>6.9</td></tr>
+              <tr class="indent" data-in="fs0"><td>+ tools + FreeGroundKit*</td><td>40.1</td><td>12.5</td><td>42.4</td><td>12.5</td><td>54.8</td><td>25.6</td><td>62.2</td><td>24.8</td><td>22.2</td><td>3.0</td><td>50.3</td><td>19.2</td><td>39.9</td><td>12.1</td><td>43.7</td><td>14.7</td></tr>
+              <tr class="group" data-group="fs1"><td colspan="17"><button class="group-toggle" aria-expanded="true">3D box prediction<span class="count">4 methods</span></button></td></tr>
+              <tr data-in="fs1"><td>Qwen3-VL-4B, 1 view</td><td>0.3</td><td>0.0</td><td>1.6</td><td>0.2</td><td>0.0</td><td>0.0</td><td>1.3</td><td>0.2</td><td>0.4</td><td>0.0</td><td>0.3</td><td>0.0</td><td>1.3</td><td>0.2</td><td>0.9</td><td>0.1</td></tr>
+              <tr data-in="fs1"><td>Qwen3-VL-4B, 32 views</td><td>0.0</td><td>0.0</td><td>1.6</td><td>0.4</td><td>0.0</td><td>0.0</td><td>1.5</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.8</td><td>0.6</td><td>0.8</td><td>0.0</td><td>0.8</td><td>0.2</td></tr>
+              <tr data-in="fs1"><td>GAP-MLLM</td><td>0.6</td><td>0.0</td><td>1.0</td><td>0.2</td><td>2.4</td><td>0.0</td><td>2.0</td><td>0.2</td><td>0.0</td><td>0.0</td><td>1.6</td><td>0.0</td><td>0.8</td><td>0.2</td><td>1.1</td><td>0.1</td></tr>
+              <tr data-in="fs1"><td>GAP-MLLM, trained on FreeGroundQA</td><td>21.0</td><td>7.0</td><td>49.3</td><td>26.4</td><td>51.2</td><td>30.4</td><td>58.8</td><td>35.0</td><td>18.8</td><td>4.1</td><td>48.6</td><td>25.5</td><td>35.5</td><td>17.9</td><td>40.3</td><td>20.7</td></tr>
+              <tr class="sep"><td>FreeGroundKit Pipeline*</td><td>28.0</td><td>12.8</td><td>51.5</td><td>27.2</td><td>61.3</td><td><b>35.7</b></td><td>58.1</td><td>37.8</td><td>30.7</td><td><b>7.8</b></td><td>58.8</td><td><b>33.8</b></td><td>37.7</td><td>18.2</td><td>45.4</td><td>23.9</td></tr>
+              <tr class="ours"><td>FreeGround-3B</td><td>48.0</td><td>14.0</td><td><b>71.6</b></td><td>28.8</td><td>75.0</td><td>33.3</td><td><b>79.5</b></td><td>44.3</td><td>46.9</td><td>1.9</td><td>73.9</td><td>30.2</td><td>59.0</td><td>21.5</td><td>64.4</td><td>24.7</td></tr>
+              <tr class="ours"><td>FreeGround-5B</td><td><b>51.7</b></td><td><b>17.9</b></td><td><b>71.6</b></td><td><b>29.8</b></td><td><b>76.8</b></td><td>33.3</td><td>78.2</td><td><b>47.7</b></td><td><b>51.6</b></td><td>1.9</td><td><b>74.5</b></td><td>33.0</td><td><b>61.0</b></td><td><b>22.8</b></td><td><b>65.9</b></td><td><b>26.5</b></td></tr>
+            </tbody>
+          </table>
+          <p class="foot">Agnostic frames cover <em>between</em> and <em>near</em>. With + tools, agents also run code and call
+            FreeGroundKit, our toolbox that generated the targets. *With depth and poses estimated by Pi3X only.</p>
+        </figure>
+        <figure class="table wide-table">
+          <figcaption><b>3D object grounding</b>: accuracy (%) at IoU 0.25 and 0.5. Best multi-view RGB-only result in bold.
+            Methods that also take 3D inputs are folded: click their group to show them.</figcaption>
+          <table class="compact">
+            <thead>
+              <tr><th></th><th></th><th colspan="4">ScanRefer</th><th colspan="4">Nr3D</th></tr>
+              <tr class="sub-head"><th></th><th></th><th colspan="2">Direct</th><th colspan="2">Refined</th><th colspan="2">Direct</th><th colspan="2">Refined</th></tr>
+              <tr class="sub-head"><th>Method</th><th>Size</th><th>.25</th><th>.5</th><th>.25</th><th>.5</th><th>.25</th><th>.5</th><th>.25</th><th>.5</th></tr>
+            </thead>
+            <tbody>
+              <tr class="group" data-group="og0"><td colspan="10"><button class="group-toggle" aria-expanded="false">3D inputs: depth, intrinsics, poses, optionally mesh or top-down map<span class="count">9 methods</span></button></td></tr>
+              <tr class="subgroup" data-in="og0" hidden><td colspan="10">Grounding via selecting from input object proposals</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>GPT4Scene</td><td>7B</td><td>&ndash;</td><td>&ndash;</td><td>62.6</td><td>57.0</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>S<sup>2</sup>-MLLM</td><td>7B</td><td>&ndash;</td><td>&ndash;</td><td>59.2</td><td>52.7</td><td>&ndash;</td><td>&ndash;</td><td>50.6</td><td>&ndash;</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>VEGA-3D</td><td>8.3B</td><td>&ndash;</td><td>&ndash;</td><td>63.2</td><td>56.2</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>EG-3DVG</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>58.5</td><td>52.4</td><td>&ndash;</td><td>&ndash;</td><td>58.6</td><td>&ndash;</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>SmartMage</td><td>8B</td><td>&ndash;</td><td>&ndash;</td><td>65.9</td><td>59.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>SmartMage-RGB</td><td>8B</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>54.1</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="subgroup" data-in="og0" hidden><td colspan="10">Grounding over ground-truth positioned 3D tokens</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>LLaVA-3D</td><td>7B</td><td>50.1</td><td>42.7</td><td>63.9</td><td>58.6</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>UniVLG<sup>*</sup></td><td>0.6B</td><td>&ndash;</td><td>&ndash;</td><td>63.5</td><td>56.4</td><td>&ndash;</td><td>&ndash;</td><td>58.3</td><td>49.8</td></tr>
+              <tr class="privileged" data-in="og0" hidden><td>Qwen3D<sup>*</sup></td><td>7B</td><td>&ndash;</td><td>&ndash;</td><td>62.8</td><td>54.7</td><td>&ndash;</td><td>&ndash;</td><td>58.0</td><td>49.1</td></tr>
+              <tr class="group" data-group="og1"><td colspan="10"><button class="group-toggle" aria-expanded="true">Multi-view RGB only<span class="count">12 methods</span></button></td></tr>
+              <tr class="subgroup" data-in="og1"><td colspan="10">Grounding over estimated 3D tokens (Pi3X depth and poses)</td></tr>
+              <tr data-in="og1"><td>UniVLG<sup>&Dagger;</sup></td><td>0.6B</td><td>53.5</td><td>33.4</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>Qwen3D<sup>&Dagger;</sup></td><td>7B</td><td>51.4</td><td>28.7</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="subgroup" data-in="og1"><td colspan="10">Coordinate regression</td></tr>
+              <tr data-in="og1"><td>SPAR</td><td>8B</td><td>31.9</td><td>12.4</td><td>48.8</td><td>43.1</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>VG-LLM</td><td>4B</td><td>36.4</td><td>11.8</td><td>53.5</td><td>47.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>VG-LLM</td><td>8B</td><td>41.6</td><td>14.9</td><td>57.6</td><td>50.9</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>Reg3D</td><td>8B</td><td>&ndash;</td><td>&ndash;</td><td>53.8</td><td>47.3</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>3D-RFT</td><td>4B</td><td>42.9</td><td>15.9</td><td>54.6</td><td>48.1</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>GAP-MLLM<sup>&dagger;</sup></td><td>3B</td><td>53.1</td><td>26.0</td><td>61.3</td><td>54.7</td><td>41.0</td><td>19.8</td><td>49.3</td><td>42.3</td></tr>
+              <tr data-in="og1"><td>VLM-IE3D</td><td>3B</td><td>43.2</td><td>16.9</td><td>55.4</td><td>48.9</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr data-in="og1"><td>CoordRefer</td><td>2B</td><td>51.1</td><td>23.6</td><td>60.0</td><td>53.4</td><td>42.1</td><td>17.2</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr class="ours" data-in="og1"><td>FreeGround</td><td>3B</td><td>61.7</td><td>38.2</td><td>63.2</td><td>56.3</td><td>53.1</td><td>30.8</td><td>55.9</td><td>48.3</td></tr>
+              <tr class="ours" data-in="og1"><td>FreeGround</td><td>5B</td><td><b>63.5</b></td><td><b>40.4</b></td><td><b>65.0</b></td><td><b>57.8</b></td><td><b>56.0</b></td><td><b>33.4</b></td><td><b>58.2</b></td><td><b>50.6</b></td></tr>
+            </tbody>
+          </table>
+          <p class="foot">Direct: the method's own box. Refined: boxes snapped to or selected among Mask3D proposals, or
+            (<sup>*</sup>) bound segments of the ground-truth mesh. SmartMage-RGB is its RGB-only ablation.
+            <sup>&dagger;</sup>Refined and Nr3D evaluated by us. <sup>&Dagger;</sup>Evaluated by us with depth and poses
+            estimated by Pi3X instead of the ground-truth mesh, as FreeGround. Grey: methods that also take 3D inputs.</p>
+        </figure>
+      </div>
+<!-- tables:end -->
+    </div>
+  </section>
+
+  <section id="gallery" class="tinted">
+    <div class="wrap wide">
+      <h2>More qualitative</h2>
+      
+      <div class="filters" role="group" aria-label="Filter results">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="tabletop">Tabletop</button>
+        <button data-filter="indoor">Indoor</button>
+        <button data-filter="outdoor">Outdoor (zero-shot)</button>
+      </div>
+      <div class="cards">
+<!-- gallery:start -->
+        <figure class="card" data-tags="tabletop"><span class="views">32 views</span><img src="assets/img/gallery/00.webp" alt="The immediate free surface left of the zebra from this view" loading="lazy"><figcaption><q>The immediate free surface left of the zebra from this view</q><span>Tabletop</span></figcaption></figure>
+        <figure class="card" data-tags="tabletop"><span class="views">1 view</span><img src="assets/img/gallery/01.webp" alt="Point to several free surface locations to the left of the cactus" loading="lazy"><figcaption><q>Point to several free surface locations to the left of the cactus</q><span>Tabletop</span></figcaption></figure>
+        <figure class="card" data-tags="tabletop"><span class="views">1 view</span><img src="assets/img/gallery/02.webp" alt="Point to several free locations to the right of the paper towel" loading="lazy"><figcaption><q>Point to several free locations to the right of the paper towel</q><span>Tabletop</span></figcaption></figure>
+        <figure class="card" data-tags="tabletop"><span class="views">16 views</span><img src="assets/img/gallery/03.webp" alt="The immediate free surface to the right of laptop closest to the printer" loading="lazy"><figcaption><q>The immediate free surface to the right of laptop closest to the printer</q><span>Tabletop</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">32 views</span><img src="assets/img/gallery/04.webp" alt="The free space above the grey sofa with its back to the wall near the brown door" loading="lazy"><figcaption><q>The free space above the grey sofa with its back to the wall near the brown door</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">32 views</span><img src="assets/img/gallery/05.webp" alt="The free horizontal space under the chair that is on the right" loading="lazy"><figcaption><q>The free horizontal space under the chair that is on the right</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">32 views</span><img src="assets/img/gallery/06.webp" alt="The open space in front of the smooth nightstand from this angle" loading="lazy"><figcaption><q>The open space in front of the smooth nightstand from this angle</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">32 views</span><img src="assets/img/gallery/07.webp" alt="The unfilled space right of the monitor relative to this view" loading="lazy"><figcaption><q>The unfilled space right of the monitor relative to this view</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">32 views</span><img src="assets/img/gallery/08.webp" alt="The chair closest to the white board" loading="lazy"><figcaption><q>The chair closest to the white board</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">32 views</span><img src="assets/img/gallery/09.webp" alt="The free space behind the chair closest to the window with blinds from the chair’s perspective" loading="lazy"><figcaption><q>The free space behind the chair closest to the window with blinds from the chair’s perspective</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">16 views</span><img src="assets/img/gallery/10.webp" alt="The free surface next to the piano" loading="lazy"><figcaption><q>The free surface next to the piano</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="indoor"><span class="views">31 views</span><img src="assets/img/gallery/11.webp" alt="The free surface directly between the door and the black backpack" loading="lazy"><figcaption><q>The free surface directly between the door and the black backpack</q><span>Indoor</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">2 views</span><img src="assets/img/gallery/12.webp" alt="The free space under the bench" loading="lazy"><figcaption><q>The free space under the bench</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">2 views</span><img src="assets/img/gallery/13.webp" alt="The free road surface in front of the dark blue sedan, as seen from this view" loading="lazy"><figcaption><q>The free road surface in front of the dark blue sedan, as seen from this view</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">2 views</span><img src="assets/img/gallery/14.webp" alt="The free space between the two nearest planters" loading="lazy"><figcaption><q>The free space between the two nearest planters</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">4 views</span><img src="assets/img/gallery/15.webp" alt="The free space to the left of the mosaic cube closest to the camera, as seen from this view" loading="lazy"><figcaption><q>The free space to the left of the mosaic cube closest to the camera, as seen from this view</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">3 views</span><img src="assets/img/gallery/16.webp" alt="The free surface on top of a table" loading="lazy"><figcaption><q>The free surface on top of a table</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">3 views</span><img src="assets/img/gallery/17.webp" alt="The free ground surface around the base of the tree" loading="lazy"><figcaption><q>The free ground surface around the base of the tree</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">32 views</span><img src="assets/img/gallery/18.webp" alt="The free space under the mushroom umbrella" loading="lazy"><figcaption><q>The free space under the mushroom umbrella</q><span>Outdoor, zero-shot</span></figcaption></figure>
+        <figure class="card" data-tags="outdoor"><span class="views">17 views · up to scale</span><img src="assets/img/gallery/19.webp" alt="ceiling" loading="lazy"><figcaption><q>ceiling</q><span>Outdoor, zero-shot</span></figcaption></figure>
+<!-- gallery:end -->
+      </div>
+    </div>
+  </section>
+
+  <section id="citation">
+    <div class="wrap">
+      <h2>Cite</h2>
+      <div class="bibtex">
+        <button class="copy">Copy</button>
+<pre><code>@article{alama2026freeground,
+  title   = {FreeGround: Unifying 3D Free-Space and Object Grounding
+             with Gaussian Mixture Models},
+  author  = {Alama, Omar and Padgilwar, Rajesh and Tan, Anthony and
+             Alizadeh, Omid and Scherer, Sebastian and Carlone, Luca},
+  journal = {arXiv preprint arXiv:2612.14271},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="lightbox"><button class="close" aria-label="Close">&times;</button><img alt=""><video controls playsinline hidden></video><p></p></dialog>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 the FreeGround authors.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
